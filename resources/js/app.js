@@ -1,7 +1,9 @@
 import './bootstrap';
-
+import 'admin-lte/dist/js/adminlte.min.js'
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import { createApp, h } from 'vue'
-import { createInertiaApp } from '@inertiajs/vue3'
+import { createInertiaApp, Head } from '@inertiajs/vue3'
+
 
 createInertiaApp({
   resolve: name => {
@@ -10,6 +12,7 @@ createInertiaApp({
   },
   setup({ el, App, props, plugin }) {
     createApp({ render: () => h(App, props) })
+      .component('Head', Head)
       .use(plugin)
       .mount(el)
   },
